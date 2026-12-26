@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="author" content="Mark Point - That Tech Guy">
+<meta name="description" content="Aldine Storage payment drop off form">
 <title>Payment Drop Off</title>
 <style>
 :root{
@@ -35,7 +37,7 @@ body{
   box-shadow:0 12px 28px rgba(16,24,40,.08);
 }
 .hero{
-  background:linear-gradient(135deg,var(--blue2) 0%,var(--blue) 58%,var(--navy) 100%);
+  background:linear-gradient(100deg,var(--navy) 0%,#36578e 50%,#0876bc 100%);
   color:#fff;
   padding:24px 26px 22px;
 }
@@ -53,6 +55,9 @@ body{
 }
 .hero-logo{
   width:168px;
+  padding:12px;
+  background:#fff;
+  border-radius:12px;
   height:auto;
   display:block;
 }
@@ -202,8 +207,8 @@ textarea{min-height:110px;resize:vertical}
   text-align:center;
   padding:18px 24px 22px;
   color:var(--muted);
-  font-size:12px;
-  line-height:1.7;
+  font-size:11px;
+  line-height:1.55;
 }
 .confirm-modal{
   position:fixed;
@@ -240,16 +245,45 @@ textarea{min-height:110px;resize:vertical}
   gap:12px;
   padding:0 20px 20px;
 }
-.hidden{display:none!important}
+[hidden],.hidden{display:none!important}
 @media (max-width:780px){
   .hero-top,.hero-left{flex-direction:column;align-items:center;text-align:center}
   .hero-copy{text-align:center}
   .grid{grid-template-columns:1fr}
   .actions,.confirm-actions{flex-direction:column}
   .btn{width:100%}
-  .hero-graphic{text-align:center}
+  .hero-graphic{text-align:center;flex:0 0 auto}
+  .hero-graphic svg{width:76px}
+  .hero-logo{width:145px}
+  .hero h1{font-size:27px}
+  .content{padding:18px}
   .hero-graphic svg{margin:0 auto}
 }
+
+  input:focus-visible,button:focus-visible{outline:3px solid #5E85C4;outline-offset:2px}
+  .invalid{border:2px solid #b42318!important;background:#fffafa}
+  .field-error{font-size:12px;color:#b42318;font-weight:600;line-height:1.45;margin:0}
+  .type-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;min-height:24px}
+  .type-row .small-note{margin:0}
+  .change-type{font:inherit;color:#175a9e;background:transparent;border:0;padding:3px 0;cursor:pointer;text-decoration:underline}
+  .type-options{display:flex;gap:8px;flex-wrap:wrap}
+  .type-options button{border:1px solid #b9c8d9;color:#344054;background:white;padding:9px 14px;border-radius:9px;font:inherit;cursor:pointer}
+  .type-options button[aria-pressed=true]{background:#eaf3ff;border-color:#5e85c4;font-weight:bold;color:#154e88}
+  .camera-shell{border:1px solid var(--line);border-radius:14px;padding:16px;background:#f8fafc;display:grid;gap:12px}
+  .camera-video{width:100%;max-height:450px;object-fit:contain;background:#101828;border-radius:10px}
+  .camera-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .camera-actions .btn{padding:11px 16px;font-size:14px}
+  .camera-shell .preview-image{max-height:450px}
+  .camera-status{color:var(--muted);font-size:13px;line-height:1.45;margin:0}
+  .success-box{padding:24px;border:1px solid #b8dfc7;border-radius:16px;background:#f2fbf5;line-height:1.6;color:#174c2c}
+  .success-box h2{margin:0 0 10px;font-size:24px}
+  .success-box dl{display:grid;grid-template-columns:max-content 1fr;gap:7px 15px;margin:16px 0}
+  .success-box dt{font-weight:bold}
+  .success-box dd{margin:0;overflow-wrap:anywhere}
+  .status:empty{display:none}
+  button:disabled{opacity:.6;cursor:not-allowed}
+  @media(max-width:560px){.hero{padding:18px}.hero-top{gap:8px}.hero-left{gap:10px}.hero-graphic{display:none}.actions{gap:8px}.success-box dl{display:block}.success-box dd{margin-bottom:9px}}
+
 </style>
 </head>
 <body>
@@ -260,7 +294,7 @@ textarea{min-height:110px;resize:vertical}
         <div class="hero-left">
           <img class="hero-logo" src="https://res.cloudinary.com/aldine/image/upload/v1663433242/Right_Move_logo_9-1-2022_.png" alt="Right Move Storage">
           <div class="hero-copy">
-            <div class="badge">Payment Drop Off</div>
+            
             <h1>Payment Drop Off</h1>
             <p>Complete this quick form when leaving a check or money order in the drop box while the office is closed.</p>
           </div>
@@ -281,75 +315,83 @@ textarea{min-height:110px;resize:vertical}
 
     <div class="content">
       <div class="notice">
-        Enter your name, unit number, email address, payment type, payment number, payment amount, and the date of drop off. Upload a clear photo or PDF of the front of the check or money order before submitting.
+        Please enter your first and last name, email address, check or money order number exactly as displayed on the payment, and payment amount. Take a picture of the front of the payment to complete your submission.
       </div>
 
-      <form id="dropForm">
-        <input type="hidden" name="noticeType" value="Payment Drop Off">
-        <input type="hidden" id="paymentFileBase64" name="paymentFileBase64">
-        <input type="hidden" id="paymentFileName" name="paymentFileName">
-        <input type="hidden" id="paymentFileMimeType" name="paymentFileMimeType">
 
+      <form id="dropForm" novalidate>
         <div class="grid">
           <div class="field-wrap">
-            <label for="fullName">Customer Full Name <span class="req">*</span></label>
-            <input id="fullName" name="fullName" type="text" required>
+            <label for="firstName">First Name <span class="req">*</span></label>
+            <input id="firstName" name="firstName" autocomplete="given-name" maxlength="100" required aria-describedby="firstNameError">
+            <p class="field-error" id="firstNameError" hidden></p>
           </div>
           <div class="field-wrap">
+            <label for="lastName">Last Name <span class="req">*</span></label>
+            <input id="lastName" name="lastName" autocomplete="family-name" maxlength="100" required aria-describedby="lastNameError">
+            <p class="field-error" id="lastNameError" hidden></p>
+          </div>
+          <div class="field-wrap full">
             <label for="email">Email Address <span class="req">*</span></label>
-            <input id="email" name="email" type="email" required>
-          </div>
-
-          <div class="field-wrap">
-            <label for="unitNumber">Unit Number <span class="req">*</span></label>
-            <input id="unitNumber" name="unitNumber" type="text" required>
+            <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required aria-describedby="emailError">
+            <p class="field-error" id="emailError" hidden></p>
           </div>
           <div class="field-wrap">
-            <label for="dropOffDate">Date of Drop Off <span class="req">*</span></label>
-            <input id="dropOffDate" name="dropOffDate" type="date" required>
+            <label for="paymentNumber"><span id="paymentLabel">Check / Money Order Number</span> <span class="req">*</span></label>
+            <input id="paymentNumber" name="paymentNumber" type="text" maxlength="64" autocomplete="off" autocapitalize="characters" spellcheck="false" required aria-describedby="numberTip paymentNumberError">
+            <div id="numberTip" class="small-note">Enter the number exactly as printed, including letters, spaces or hyphens.</div>
+            <div class="type-row" id="typeRow" hidden>
+              <span class="small-note" id="typeMessage" aria-live="polite"></span>
+              <button type="button" class="change-type" id="changeType">Change type</button>
+            </div>
+            <div class="type-options" id="typeOptions" hidden role="group" aria-label="Confirm payment type">
+              <button type="button" data-type="Check" aria-pressed="false">Check</button>
+              <button type="button" data-type="Money Order" aria-pressed="false">Money Order</button>
+            </div>
+            <p class="field-error" id="paymentNumberError" hidden></p>
           </div>
-
-          <div class="field-wrap">
-            <label for="paymentType">Type of Payment <span class="req">*</span></label>
-            <select id="paymentType" name="paymentType" required>
-              <option value="">Select one</option>
-              <option value="Check">Check</option>
-              <option value="Money Order">Money Order</option>
-            </select>
-          </div>
-          <div class="field-wrap">
-            <label id="paymentNumberLabel" for="paymentNumber">Check / Money Order Number <span class="req">*</span></label>
-            <input id="paymentNumber" name="paymentNumber" type="text" required>
-            <div class="small-note">Please enter the displayed number from the check or money order.</div>
-          </div>
-
           <div class="field-wrap">
             <label for="amount">Amount <span class="req">*</span></label>
-            <input id="amount" name="amount" type="number" min="0" step="0.01" placeholder="0.00" required>
+            <input id="amount" name="amount" inputmode="decimal" placeholder="$0.00" autocomplete="off" maxlength="16" required aria-describedby="amountError">
+            <p class="field-error" id="amountError" hidden></p>
           </div>
-          <div class="field-wrap">
-            <label for="paymentFile">Photo or PDF of Front of Check / Money Order <span class="req">*</span></label>
-            <input id="paymentFile" type="file" accept="image/*,.pdf,application/pdf" required>
-            <div class="small-note">Accepted formats: JPG, PNG, PDF.</div>
+          <div class="field-wrap full">
+            <label id="cameraLabel">Photo of Front of Payment <span class="req">*</span></label>
+            <div class="camera-shell" id="cameraShell" role="group" aria-labelledby="cameraLabel" aria-describedby="cameraError">
+              <p class="camera-status" id="cameraStatus" aria-live="polite">Use your camera to capture the entire front of the check or money order. Make sure the text is readable.</p>
+              <video id="cameraVideo" class="camera-video" autoplay playsinline muted hidden></video>
+              <img id="imagePreview" class="preview-image" alt="Captured front of payment" hidden>
+              <div class="camera-actions">
+                <button type="button" id="openCamera" class="btn btn-primary">Open Camera</button>
+                <button type="button" id="takePhoto" class="btn btn-primary" hidden disabled>Take Photo</button>
+                <button type="button" id="closeCamera" class="btn btn-secondary" hidden>Cancel Camera</button>
+                <button type="button" id="retakePhoto" class="btn btn-secondary" hidden>Retake Photo</button>
+              </div>
+              <p class="field-error" id="cameraError" hidden></p>
+            </div>
           </div>
         </div>
-
-        <div class="preview-shell">
-          <div class="preview-title">Upload Preview</div>
-          <div id="fileSummary" class="file-summary"></div>
-          <img id="imagePreview" class="preview-image hidden" alt="Payment Upload Preview">
-        </div>
-
         <div class="actions">
-          <button type="reset" class="btn btn-secondary">Clear Form</button>
-          <button type="submit" class="btn btn-primary">Submit Payment Drop Off</button>
+          <button type="reset" class="btn btn-secondary" id="clearBtn">Clear Form</button>
+          <button type="submit" class="btn btn-primary" id="submitBtn">Submit Payment Drop Off</button>
         </div>
-        <div id="status" class="status"></div>
+        <div id="status" class="status" role="alert" aria-live="polite"></div>
       </form>
+      <section id="successBox" class="success-box" hidden tabindex="-1" aria-live="polite">
+        <h2>Payment Drop Off Recorded</h2>
+        <p>Thank you. Your submission has been recorded by Aldine Storage.</p>
+        <dl>
+          <dt>Confirmation ID</dt><dd id="successId"></dd>
+          <dt>Drop-off timestamp</dt><dd id="successDate"></dd>
+          <dt>Payment</dt><dd id="successPayment"></dd>
+        </dl>
+        <p id="emailResult"></p>
+        <p>Please place your payment fully inside the drop box and make sure the door is closed. Payments are generally processed the next business day. This is confirmation of your submission, not confirmation that the payment has been applied.</p>
+      </section>
     </div>
 
     <div class="footer">
-      Right Move Storage – Aldine<br>
+      Aldine Storage<br>
       21667 Aldine Westfield Rd, Humble, TX 77338<br>
       (281) 233-0400<br>
       aldine@rightmovestorage.com<br>
@@ -359,11 +401,11 @@ textarea{min-height:110px;resize:vertical}
   </div>
 </div>
 
-<div id="confirmModal" class="confirm-modal">
+<div id="confirmModal" class="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
   <div class="confirm-card">
-    <div class="confirm-head">Confirm Submission</div>
+    <div class="confirm-head" id="confirmTitle">Confirm Submission</div>
     <div class="confirm-body">
-      Please confirm the drop off information is correct and the uploaded file is clear before submitting this payment drop off form.
+      Please confirm the drop off information is correct and the captured photo is clear before submitting this payment drop off form.
     </div>
     <div class="confirm-actions">
       <button type="button" class="btn btn-secondary" id="cancelSend">Cancel</button>
@@ -372,206 +414,236 @@ textarea{min-height:110px;resize:vertical}
   </div>
 </div>
 
-<iframe name="submissionFrame" id="submissionFrame" class="hidden"></iframe>
-
 <script>
-const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycby_EXmExolZ022Zr-2FgCwT0DSC_N3jOt6f70A5vaq8yvNcX9tAyVkrDZsAosswvvo/exec';
+const WEB_APP_URL = 'REPLACE_WITH_YOUR_DEPLOYED_APPS_SCRIPT_WEB_APP_URL';
+const $ = id => document.getElementById(id);
+const form = $('dropForm');
+const typeButtons = [...document.querySelectorAll('[data-type]')];
+let cameraStream = null, openingCamera = false, cameraEpoch = 0, photoData = '', selectedType = '', manualType = '', busy = false;
+let requestId = createRequestId();
 
-const form = document.getElementById('dropForm');
-const statusBox = document.getElementById('status');
-const paymentType = document.getElementById('paymentType');
-const paymentNumberLabel = document.getElementById('paymentNumberLabel');
-const paymentFileInput = document.getElementById('paymentFile');
-const imagePreview = document.getElementById('imagePreview');
-const fileSummary = document.getElementById('fileSummary');
-const paymentFileBase64Input = document.getElementById('paymentFileBase64');
-const paymentFileNameInput = document.getElementById('paymentFileName');
-const paymentFileMimeTypeInput = document.getElementById('paymentFileMimeType');
-const confirmModal = document.getElementById('confirmModal');
-const cancelSend = document.getElementById('cancelSend');
-const confirmSend = document.getElementById('confirmSend');
-
-let pendingSubmit = false;
-let submitTimeoutId = null;
-
-function showStatus(type, msg){
-  if (!msg) {
-    statusBox.className = 'status';
-    statusBox.textContent = '';
-    return;
-  }
-  statusBox.className = 'status ' + type;
-  statusBox.textContent = msg;
+function createRequestId() {
+  return globalThis.crypto && crypto.randomUUID ? crypto.randomUUID() :
+    Date.now().toString(36) + '-' + Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2);
 }
-
-function formatBytes(bytes) {
-  if (!bytes && bytes !== 0) return '';
-  const kb = bytes / 1024;
-  if (kb < 1024) return kb.toFixed(1) + ' KB';
-  return (kb / 1024).toFixed(2) + ' MB';
+function configuredUrl() {
+  return /^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec(?:\?.*)?$/.test(WEB_APP_URL);
 }
-
-function readFileAsDataUrl(file) {
-  return new Promise(function(resolve, reject) {
-    const reader = new FileReader();
-    reader.onload = function(e) { resolve(e.target.result); };
-    reader.onerror = reject;
-    reader.readAsDataURL(file);
-  });
+function showStatus(type, msg) {
+  $('status').className = 'status ' + type;
+  $('status').textContent = msg;
 }
-
-async function handleFileSelection() {
-  const file = paymentFileInput.files && paymentFileInput.files[0];
-  imagePreview.classList.add('hidden');
-  imagePreview.removeAttribute('src');
-  fileSummary.style.display = 'none';
-  fileSummary.textContent = '';
-  paymentFileBase64Input.value = '';
-  paymentFileNameInput.value = '';
-  paymentFileMimeTypeInput.value = '';
-
-  if (!file) return;
-
-  const dataUrl = await readFileAsDataUrl(file);
-  paymentFileBase64Input.value = dataUrl;
-  paymentFileNameInput.value = file.name || 'payment-upload';
-  paymentFileMimeTypeInput.value = file.type || 'application/octet-stream';
-
-  fileSummary.style.display = 'block';
-  fileSummary.textContent = 'Selected file: ' + (file.name || 'payment-upload') + ' (' + (file.type || 'unknown type') + ', ' + formatBytes(file.size) + ')';
-
-  if ((file.type || '').startsWith('image/')) {
-    imagePreview.src = dataUrl;
-    imagePreview.classList.remove('hidden');
-  }
+function errorFor(id, message) {
+  const el = id === 'camera' ? $('cameraShell') : $(id);
+  const error = $(id + 'Error');
+  el.classList.toggle('invalid', !!message);
+  if (message) el.setAttribute('aria-invalid','true'); else el.removeAttribute('aria-invalid');
+  error.textContent = message || '';
+  error.hidden = !message;
 }
-
-function validateForm() {
-  if (!document.getElementById('fullName').value.trim()) return 'Customer full name is required.';
-  if (!document.getElementById('email').value.trim()) return 'Email address is required.';
-  if (!document.getElementById('unitNumber').value.trim()) return 'Unit number is required.';
-  if (!document.getElementById('dropOffDate').value) return 'Date of drop off is required.';
-  if (!document.getElementById('paymentType').value) return 'Type of payment is required.';
-  if (!document.getElementById('paymentNumber').value.trim()) return 'Payment number is required.';
-  if (!(Number(document.getElementById('amount').value) > 0)) return 'Amount is required.';
-  if (!paymentFileBase64Input.value) return 'A photo or PDF of the payment is required.';
+function inferType(raw) {
+  const value = raw.trim();
+  const compact = value.replace(/[ -]/g,'');
+  if (!/^[A-Za-z0-9 -]+$/.test(value) || !/\d/.test(compact)) return '';
+  if (/[A-Za-z]/.test(compact) || compact.length >= 10) return 'Money Order';
+  if (/^\d{1,6}$/.test(compact)) return 'Check';
   return '';
 }
-
-function collectPayload() {
-  const fd = new FormData(form);
-  return Object.fromEntries(fd.entries());
+function renderType() {
+  const raw = $('paymentNumber').value.trim();
+  selectedType = manualType || inferType(raw);
+  $('paymentLabel').textContent = selectedType ? selectedType + ' Number' : 'Check / Money Order Number';
+  $('typeRow').hidden = !raw;
+  $('typeMessage').textContent = !raw ? '' : selectedType ?
+    (manualType ? 'Type confirmed: ' : 'Identified as: ') + selectedType : 'Please confirm the payment type.';
+  $('changeType').hidden = !selectedType;
+  $('typeOptions').hidden = !raw || (!!selectedType && $('typeOptions').dataset.open !== 'yes');
+  typeButtons.forEach(button => button.setAttribute('aria-pressed',String(button.dataset.type === selectedType)));
 }
+$('paymentNumber').addEventListener('input',()=>{
+  manualType = '';
+  $('typeOptions').dataset.open = '';
+  renderType();
+  errorFor('paymentNumber','');
+});
+$('changeType').addEventListener('click',()=>{
+  $('typeOptions').dataset.open = $('typeOptions').dataset.open === 'yes' ? '' : 'yes';
+  renderType();
+});
+typeButtons.forEach(btn=>btn.addEventListener('click',()=>{
+  manualType = btn.dataset.type;
+  $('typeOptions').dataset.open = '';
+  renderType();
+  errorFor('paymentNumber','');
+}));
+function parseAmount(raw) {
+  const str = String(raw).trim().replace(/^\$\s*/,'');
+  if (!/^(?:\d+|\d{1,3}(?:,\d{3})+)(?:\.\d{0,2})?$|^\.\d{1,2}$/.test(str)) return null;
+  const n = Number(str.replace(/,/g,''));
+  return Number.isFinite(n) && n > 0 && Number.isSafeInteger(Math.round(n * 100)) ? n.toFixed(2) : null;
+}
+$('amount').addEventListener('blur',()=>{const amount=parseAmount($('amount').value);if(amount)$('amount').value='$'+Number(amount).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});});
+['firstName','lastName','email','amount'].forEach(id => $(id).addEventListener('input',()=>errorFor(id,'')));
 
-function sendPayload(payload) {
-  if (!WEB_APP_URL || WEB_APP_URL.includes('REPLACE_WITH_YOUR_DEPLOYED_APPS_SCRIPT_WEB_APP_URL')) {
-    showStatus('err', 'Replace WEB_APP_URL in the HTML with your deployed Apps Script Web App URL before using this form.');
+function updateCameraUi() {
+  $('openCamera').hidden = !!cameraStream || !!photoData || openingCamera;
+  $('takePhoto').hidden = !cameraStream;
+  $('takePhoto').disabled = !cameraStream || !$('cameraVideo').videoWidth;
+  $('closeCamera').hidden = !cameraStream && !openingCamera;
+  $('retakePhoto').hidden = !photoData || !!cameraStream || openingCamera;
+  $('cameraVideo').hidden = !cameraStream;
+  $('imagePreview').hidden = !photoData || !!cameraStream || openingCamera;
+}
+function stopCamera() {
+  cameraEpoch++;
+  if (cameraStream) cameraStream.getTracks().forEach(track=>track.stop());
+  cameraStream = null; openingCamera = false;
+  $('cameraVideo').srcObject = null;
+  updateCameraUi();
+}
+async function openCamera() {
+  if (busy || openingCamera || cameraStream) return;
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    errorFor('camera','Live camera access is unavailable. Open this page directly in Safari or Chrome on a camera-equipped phone.');
     return;
   }
-
-  const iframe = document.getElementById('submissionFrame');
-  const tempForm = document.createElement('form');
-  tempForm.method = 'POST';
-  tempForm.action = WEB_APP_URL;
-  tempForm.target = 'submissionFrame';
-  tempForm.style.display = 'none';
-
-  Object.entries(payload).forEach(function(entry) {
-    const input = document.createElement('input');
-    input.type = 'hidden';
-    input.name = entry[0];
-    input.value = entry[1] == null ? '' : String(entry[1]);
-    tempForm.appendChild(input);
-  });
-
-  pendingSubmit = true;
-  showStatus('ok', 'Submitting payment drop off now. Please wait...');
-  document.body.appendChild(tempForm);
-  tempForm.submit();
-
-  iframe.onload = function() {
-    if (!pendingSubmit) return;
-    pendingSubmit = false;
-    window.clearTimeout(submitTimeoutId);
-    showStatus('ok', 'Payment drop off submitted successfully.');
-    form.reset();
-    clearFileUi();
-    if (tempForm.parentNode) tempForm.parentNode.removeChild(tempForm);
-  };
-
-  submitTimeoutId = window.setTimeout(function() {
-    if (!pendingSubmit) return;
-    pendingSubmit = false;
-    showStatus('err', 'Submission timed out. Verify the Apps Script web app is deployed and accessible, then try again.');
-    if (tempForm.parentNode) tempForm.parentNode.removeChild(tempForm);
-  }, 30000);
-}
-
-function clearFileUi() {
-  paymentFileBase64Input.value = '';
-  paymentFileNameInput.value = '';
-  paymentFileMimeTypeInput.value = '';
-  imagePreview.classList.add('hidden');
-  imagePreview.removeAttribute('src');
-  fileSummary.style.display = 'none';
-  fileSummary.textContent = '';
-}
-
-paymentType.addEventListener('change', function() {
-  const value = this.value;
-  if (value === 'Check') {
-    paymentNumberLabel.innerHTML = 'Check Number <span class="req">*</span>';
-  } else if (value === 'Money Order') {
-    paymentNumberLabel.innerHTML = 'Money Order Number <span class="req">*</span>';
-  } else {
-    paymentNumberLabel.innerHTML = 'Check / Money Order Number <span class="req">*</span>';
-  }
-});
-
-paymentFileInput.addEventListener('change', async function() {
+  openingCamera = true; const epoch = ++cameraEpoch;
+  errorFor('camera','');
+  $('cameraStatus').textContent = 'Opening camera… Allow camera access when prompted.';
+  updateCameraUi();
   try {
-    await handleFileSelection();
-  } catch (err) {
-    showStatus('err', 'Unable to read the uploaded payment file. Please try another JPG, PNG, or PDF.');
+    const stream = await navigator.mediaDevices.getUserMedia({
+      audio:false, video:{facingMode:{ideal:'environment'},width:{ideal:3840},height:{ideal:2160}}
+    });
+    if (epoch !== cameraEpoch) { stream.getTracks().forEach(track=>track.stop()); return; }
+    cameraStream = stream; openingCamera = false;
+    $('cameraVideo').srcObject = stream;
+    stream.getVideoTracks().forEach(track=>track.addEventListener('ended',()=>{
+      if (cameraStream === stream) {
+        stopCamera();
+        errorFor('camera','Camera disconnected. Open the camera again.');
+      }
+    }));
+    await $('cameraVideo').play();
+    if (epoch !== cameraEpoch) return;
+    $('cameraStatus').textContent = 'Hold the payment steady in good light. Fit the full front inside the view, then tap Take Photo.';
+    updateCameraUi();
+  } catch(err) {
+    if (epoch !== cameraEpoch) return;
+    stopCamera();
+    $('cameraStatus').textContent = 'Camera is not open.';
+    const reason = err && err.name === 'NotAllowedError' ? 'Camera permission was denied. Allow access in your browser settings and try again.' :
+      'Unable to open the camera. Make sure the device has a working camera and open the page directly in your browser.';
+    errorFor('camera',reason);
   }
+}
+function capturePhoto() {
+  const video = $('cameraVideo');
+  if (!cameraStream || !video.videoWidth || !video.videoHeight) return;
+  try {
+    const canvas = document.createElement('canvas');
+    canvas.width = video.videoWidth; canvas.height = video.videoHeight;
+    const ctx = canvas.getContext('2d');
+    ctx.drawImage(video,0,0,canvas.width,canvas.height);
+    // Encode from the live camera frame directly. No HEIF/HEIC file decoding is necessary.
+    let quality = .94;
+    let captured = canvas.toDataURL('image/jpeg',quality);
+    // Preserve the captured resolution; only adjust JPEG quality if an unusually large frame
+    // would cause email/PDF transport issues.
+    while (captured.length > 12 * 1024 * 1024 && quality > .72) {
+      quality -= .05; captured = canvas.toDataURL('image/jpeg',quality);
+    }
+    if (!captured.startsWith('data:image/jpeg;base64,')) throw new Error('Capture failed');
+    photoData = captured;
+    $('imagePreview').src = photoData;
+    stopCamera();
+    $('cameraStatus').textContent = 'Photo captured. Check that all details are sharp and readable, or retake it.';
+    errorFor('camera','');
+    updateCameraUi();
+  } catch(err) {errorFor('camera','The photo could not be captured. Please try again.');}
+}
+$('cameraVideo').addEventListener('loadedmetadata',updateCameraUi);
+$('cameraVideo').addEventListener('playing',updateCameraUi);
+$('openCamera').addEventListener('click',openCamera);
+$('retakePhoto').addEventListener('click',openCamera);
+$('takePhoto').addEventListener('click',capturePhoto);
+$('closeCamera').addEventListener('click',()=>{
+  stopCamera(); $('cameraStatus').textContent = photoData ? 'Previous photo retained. Review it before submitting.' : 'Open your camera to take a photo of the payment.';
 });
-
-form.addEventListener('submit', function(e) {
-  e.preventDefault();
-  showStatus('', '');
-  const issue = validateForm();
-  if (issue) {
-    showStatus('err', issue);
-    return;
+window.addEventListener('pagehide',stopCamera);
+function validateForm() {
+  const issues = [];
+  function check(id, msg) {errorFor(id,msg); if(msg)issues.push([id,msg]);}
+  check('firstName',$('firstName').value.trim()?'':'First name is required.');
+  check('lastName',$('lastName').value.trim()?'':'Last name is required.');
+  const email = $('email').value.trim();
+  check('email',!email?'Email address is required.':!(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))?'Enter a valid email address.':'');
+  const number = $('paymentNumber').value.trim();
+  check('paymentNumber',!number?'Payment number is required.':!(/^[A-Za-z0-9 -]+$/.test(number)&&/\d/.test(number))?'Enter the printed number using letters, numbers, spaces or hyphens.':!selectedType?'Confirm whether this is a check or a money order.':'');
+  check('amount',parseAmount($('amount').value)?'':'Enter a valid payment amount greater than $0.00.');
+  check('camera',photoData?'':'A live photo of the front of your payment is required.');
+  if (issues.length) {
+    showStatus('err','Please correct the highlighted fields: '+issues.map(issue=>issue[1]).join(' '));
+    const first=issues[0][0]; (first==='camera'?$('openCamera'):$(first)).focus();
   }
-  confirmModal.style.display = 'flex';
+  return !issues.length;
+}
+function collectPayload() {
+  return {
+    action:'payment_dropoff', noticeType:'Payment Drop Off', requestId,
+    firstName:$('firstName').value.trim(), lastName:$('lastName').value.trim(),
+    email:$('email').value.trim(),paymentType:selectedType,paymentNumber:$('paymentNumber').value.trim(),
+    amount:parseAmount($('amount').value), paymentFileBase64:photoData,
+    paymentFileName:'payment-front.jpg',paymentFileMimeType:'image/jpeg'
+  };
+}
+async function sendPayload() {
+  if (busy || !validateForm()) return;
+  if (!configuredUrl()) {showStatus('err','The form is not connected to the office yet. Please contact Aldine Storage.');return;}
+  busy = true;
+  const payload=collectPayload();
+  stopCamera();
+  [...form.elements].forEach(el=>el.disabled=true);
+  showStatus('ok','Submitting your payment drop off. Please wait…');
+  try {
+    const res = await fetch(WEB_APP_URL,{
+      method:'POST',mode:'cors',credentials:'omit',redirect:'follow',
+      headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)
+    });
+    const json=await res.json();
+    if (!res.ok || !json.ok) throw new Error(json.error || 'The office could not record your submission.');
+    form.hidden=true;
+    document.querySelector('.notice').hidden=true;
+    $('successId').textContent=json.confirmationId;
+    $('successDate').textContent=json.submittedAtDisplay || json.submittedAt;
+    $('successPayment').textContent=payload.paymentType+' • $'+Number(payload.amount).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+    $('emailResult').textContent=json.customerEmailSent===false?'The office received your submission, but we could not send your email copy. Keep your confirmation ID and contact the office if needed.':'Your confirmation copy has been sent to the email address you provided.';
+    $('successBox').hidden=false;
+    $('successBox').focus();
+    photoData=''; $('imagePreview').removeAttribute('src');
+  } catch(err) {
+    showStatus('err','Submission could not be confirmed. '+(err.message||'Please check your connection.')+' You may retry this same submission without clearing the form.');
+  } finally {
+    busy=false; [...form.elements].forEach(el=>el.disabled=false); updateCameraUi();
+  }
+}
+function setConfirm(open) {
+  $('confirmModal').style.display = open?'flex':'none';
+  (open?$('confirmSend'):$('submitBtn')).focus();
+}
+form.addEventListener('submit',e=>{e.preventDefault();if(!busy&&validateForm())setConfirm(true);});
+$('cancelSend').addEventListener('click',()=>setConfirm(false));
+$('confirmSend').addEventListener('click',()=>{setConfirm(false);sendPayload();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('confirmModal').style.display==='flex')setConfirm(false);});
+form.addEventListener('reset',()=>{
+  stopCamera(); photoData=''; manualType=''; selectedType=''; requestId=createRequestId();
+  $('typeOptions').dataset.open=''; $('imagePreview').removeAttribute('src');
+  $('cameraStatus').textContent='Use your camera to capture the entire front of the check or money order. Make sure the text is readable.';
+  ['firstName','lastName','email','paymentNumber','amount','camera'].forEach(id=>errorFor(id,''));
+  showStatus('',''); setTimeout(()=>{renderType();updateCameraUi();},0);
 });
-
-cancelSend.addEventListener('click', function() {
-  confirmModal.style.display = 'none';
-  showStatus('err', 'Submission cancelled.');
-});
-
-confirmSend.addEventListener('click', function() {
-  confirmModal.style.display = 'none';
-  sendPayload(collectPayload());
-});
-
-window.addEventListener('click', function(e) {
-  if (e.target === confirmModal) confirmModal.style.display = 'none';
-});
-
-form.addEventListener('reset', function() {
-  window.setTimeout(function() {
-    showStatus('', '');
-    clearFileUi();
-    paymentType.dispatchEvent(new Event('change'));
-    document.getElementById('dropOffDate').valueAsDate = new Date();
-  }, 0);
-});
-
-document.getElementById('dropOffDate').valueAsDate = new Date();
-paymentType.dispatchEvent(new Event('change'));
+renderType();updateCameraUi();
+if (configuredUrl()) fetch(WEB_APP_URL+'?action=metric&type=page_view',{mode:'no-cors',keepalive:true}).catch(()=>{});
 </script>
 </body>
 </html>
